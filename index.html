@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Renchiks Website</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 1.2rem;
+    }
+    h1 { font-size: 3rem; margin-top: 2rem; }
+    h2 { font-size: 2rem; }
+    #timer { font-size: 2.5rem; font-weight: bold; }
+    button {
+      font-size: 1.2rem;
+      padding: 0.5rem 1.5rem;
+      margin: 0.5rem;
+      cursor: pointer;
+    }
+    #lovelist, #countdown { margin: 2rem auto; }
+    ul { list-style: none; padding: 0; }
+  </style>
+</head>
+<body>
+
+<h1>Renchiks Website</h1>
+<p>This is my first program.</p>
+
+<button id="myBtn">Click me</button>
+
+
+
+<div id="lovelist" style="display:none; margin-top: 1rem;">
+  <h2>Things I Love ❤️</h2>
+  <ul>
+    <li>🚲 Riding bikes</li>
+    <li>🏆 Sports</li>
+    <li>🛴 Getting a new e-scooter — Kukirin G2</li>
+  </ul>
+</div>
+
+<div id="countdown" style="margin-top: 2rem;">
+  <h2>🛴 Kukirin G2 Countdown</h2>
+  <p>Saving up... estimated arrival: March 16, 2029</p>
+  <p id="timer">Loading...</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  // Love list button
+  const btn = document.getElementById('myBtn');
+  const loveList = document.getElementById('lovelist');
+  btn.addEventListener('click', () => {
+    const isVisible = loveList.style.display === 'block';
+    loveList.style.display = isVisible ? 'none' : 'block';
+    btn.textContent = isVisible ? 'Click me' : 'Hide';
+  });
+
+  // Countdown
+  const timer = document.getElementById('timer');
+  const target = new Date('2029-03-16T00:00:00');
+  let celebrated = false;
+
+  function updateCountdown() {
+    const diff = target - new Date();
+    if (diff <= 0) {
+      timer.textContent = "🛴 It's here! Enjoy your Kukirin G2!";
+      if (!celebrated) { launchCelebration(); celebrated = true; }
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    timer.textContent = days + 'd ' + hours + 'h ' + mins + 'm ' + secs + 's to go!';
+    if (days < 1 && !celebrated) { launchCelebration(); celebrated = true; }
+  }
+
+  function launchCelebration() {
+    const end = Date.now() + 5000;
+    (function frame() {
+      confetti({ particleCount: 6, angle: 60, spread: 55, origin: { x: 0 } });
+      confetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 } });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
